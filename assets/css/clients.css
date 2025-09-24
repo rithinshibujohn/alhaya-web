@@ -1,0 +1,574 @@
+/* General Styling */
+:root {
+    --primary-yellow: #FFC300; /* Example yellow, adjust to match logo */
+    --dark-bg: #1C1C1C;
+    --light-text: #FFFFFF;
+    --dark-text: #333333;
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: var(--dark-text);
+}
+
+/* Header */
+#header {
+    background: #fff;
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#header .logo img {
+    height: 50px; /* Adjust as needed */
+}
+
+#header .nav-links {
+    list-style: none;
+    display: flex;
+}
+
+#header .nav-links li {
+    margin-left: 30px;
+}
+
+#header .nav-links a {
+    text-decoration: none;
+    color: var(--dark-text);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+#header .nav-links a:hover {
+    color: var(--primary-yellow);
+}
+
+.cta-button {
+    background: var(--primary-yellow);
+    color: var(--dark-text);
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #e6b000;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Slideshow */
+.slideshow-container {
+    height: 100vh;
+    position: relative;
+    color: var(--light-text);
+}
+
+.slide {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+    max-width: 800px;
+}
+
+.slide-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.slide-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.slide-button {
+    background: var(--primary-yellow);
+    color: var(--dark-text);
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.slide-button:hover {
+    background-color: #e6b000;
+}
+
+.fade {
+    animation-name: fade;
+    animation-duration: 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: .4}
+    to {opacity: 1}
+}
+
+/* Services */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: #f9f9f9;
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.service-card i {
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* About Us */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content .section-title {
+    text-align: left;
+}
+
+/* Why Choose Us */
+.dark-section {
+    background: var(--dark-bg);
+    color: var(--light-text);
+}
+
+.dark-section .section-title {
+    color: var(--light-text);
+}
+
+.advantage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.advantage-item i {
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    margin-bottom: 20px;
+}
+
+.advantage-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Contact */
+.contact-container {
+    display: flex;
+    gap: 50px;
+}
+
+.contact-form, .contact-info {
+    flex: 1;
+}
+
+.contact-form .section-title, .contact-info .section-title {
+    text-align: left;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--font-family);
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+.contact-info i {
+    color: var(--primary-yellow);
+    margin-right: 15px;
+}
+
+/* Footer */
+#footer {
+    background: var(--dark-bg);
+    color: var(--light-text);
+    padding: 30px 0;
+    text-align: center;
+}
+
+#footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#footer .social-links {
+    margin-top: 15px;
+}
+
+#footer .social-links a {
+    color: var(--light-text);
+    margin: 0 10px;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+#footer .social-links a:hover {
+    color: var(--primary-yellow);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .section-title { font-size: 2rem; }
+    .slide-content h1 { font-size: 2.5rem; }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-content .section-title {
+        text-align: center;
+    }
+    .contact-container {
+        flex-direction: column;
+    }
+     .contact-form .section-title, .contact-info .section-title {
+        text-align: center;
+    }
+    .contact-form button {
+        align-self: center;
+    }
+}
+
+
+@media (max-width: 768px) {
+    #header .nav-links, #header .cta-button {
+        display: none;
+    }
+    #header .menu-toggle {
+        display: block;
+    }
+    
+    #header .container {
+        position: relative;
+    }
+
+    #header .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; /* Height of header */
+        right: 0;
+        background: #fff;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        display: none; /* Hidden by default */
+    }
+
+    #header .nav-links.active {
+        display: flex; /* Show when active */
+    }
+
+    #header .nav-links li {
+        margin: 0;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+}
+
+@media (max-width: 576px) {
+    .slide-content h1 { font-size: 2rem; }
+    .slide-content p { font-size: 1rem; }
+    .section-padding { padding: 50px 0; }
+}
+
+/* Basic CSS for the testimonial section */
+.testimonial-section {
+    padding: 60px 0;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.testimonial-section .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 15px;
+    position: relative; /* For slider controls */
+}
+
+.section-title {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.testimonial-slider {
+    position: relative;
+    overflow: hidden; /* Important for sliding effect */
+    margin: 0 auto;
+    max-width: 800px; /* Adjust as needed */
+}
+
+.testimonial-slide {
+    display: none; /* Hide all by default, JavaScript will show one */
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    animation: fadeEffect 0.5s; /* Basic fade for transitions */
+}
+
+/* Show the active slide */
+.testimonial-slide.active {
+    display: block;
+}
+
+.testimonial-text {
+    font-size: 1.2em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    font-weight: bold;
+    color: #333;
+}
+
+.author-name {
+    color: #007bff; /* Example accent color */
+}
+
+/* Slider navigation buttons */
+.slider-prev, .slider-next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    margin-top: -22px;
+    color: #888;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0,0,0,0.2);
+    border: none;
+    z-index: 1;
+}
+
+.slider-prev {
+    left: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.slider-next {
+    right: 0;
+    border-radius: 0 3px 3px 0;
+}
+
+.slider-prev:hover, .slider-next:hover {
+    background-color: rgba(0,0,0,0.8);
+    color: white;
+}
+
+/* Dots/Pagination */
+.slider-dots {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.dot {
+    cursor: pointer;
+    height: 15px;
+    width: 15px;
+    margin: 0 2px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+    background-color: #717171;
+}
+
+/* Fade animation */
+@keyframes fadeEffect {
+    from {opacity: 0.5}
+    to {opacity: 1}
+}
+
+ /* Basic styling for the clients section - you would typically put this in index.css */
+        .clients-section {
+            background-color: #f9f9f9;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .clients-section .section-title {
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            align-items: center;
+            justify-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .client-logo img {
+            max-width: 100%;
+            height: auto;
+            max-height: 80px; /* Adjust as needed */
+            transition: all 0.3s ease;
+        }
+
+        .client-logo img:hover {
+            filter: grayscale(0%); /* Optional: Color on hover */
+            opacity: 1; /* Optional: Full opacity on hover */
+            transform: scale(1.05); /* Optional: Slight zoom on hover */
+        }
+
+        /* Responsive adjustments for clients grid */
+        @media (max-width: 768px) {
+            .clients-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 20px;
+            }
+            .client-logo img {
+                max-height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .client-logo img {
+                max-height: 50px;
+            }
+        }
